@@ -1,0 +1,5 @@
+.venv/
+SeleniumTutorial/
+Test/
+travelodge.json
+__pycache__/
