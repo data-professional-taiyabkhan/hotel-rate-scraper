@@ -25,3 +25,15 @@ Expected output: `status: 200`, `found prices: True`, `saved travelodge.json`.
 ## Next steps
 - Print each night's date and price from the JSON.
 - Add retries with backoff, and validate the prices (amount above 0, currency present, check-out after check-in).
+
+## Run it as an API (FastAPI + Docker Compose)
+```
+docker compose up --build
+```
+Then open http://localhost:8000/docs to try it in the browser, or call it directly:
+```
+http://localhost:8000/rates?check_in=2026-12-13&check_out=2026-12-19&adults=2&children=1
+```
+It returns every room and every rate (for example Lowest, Semi-Flex and Flexible) with the total, the policy, rooms left and the price for each night. The function checks that the nightly prices add up to the total, and returns a clear error (instead of an empty result) if Travelodge returns no prices.
+
+Stop it with `docker compose down`.

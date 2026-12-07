@@ -9,8 +9,11 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the scraper itself
-COPY travelodge.py .
+# Copy the scraper and the API
+COPY travelodgeEgham.py app.py ./
 
-# What runs when the container starts
-CMD ["python", "travelodge.py"]
+# The API listens on port 8000
+EXPOSE 8000
+
+# Start the API. 0.0.0.0 means "accept connections from outside the container"
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]

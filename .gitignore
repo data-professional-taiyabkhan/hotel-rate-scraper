@@ -3,3 +3,9 @@ SeleniumTutorial/.venv/
 Test/
 travelodge.json
 __pycache__/
+.env
+PlaywrightTutorial/part2.py
+PlaywrightTutorial/part3.py
+PlaywrightTutorial/data/
+*.png
+*.jsonl

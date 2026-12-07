@@ -3,3 +3,4 @@ SeleniumTutorial/
 Test/
 travelodge.json
 __pycache__/
+.env
