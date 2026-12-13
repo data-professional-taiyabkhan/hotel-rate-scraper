@@ -4,4 +4,14 @@ services:
     ports:
       - "8000:8000"
     env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0   # "redis" = the service name below
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"                     # so you can poke it from your PC too
     restart: unless-stopped
